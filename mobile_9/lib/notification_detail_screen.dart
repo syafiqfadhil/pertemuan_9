@@ -41,24 +41,38 @@ class NotificationDetailScreen extends StatelessWidget {
             style: const TextStyle(fontSize: 16),
             textAlign: TextAlign.center,
           ),
-          if (hasImage) ... [
-            const SizedBox(height: 20),
-            ClipRRect(
-              borderRadius: BorderRadiusGeometry.circular(12),
-              child: Image.network(
-                rawImage,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Text(
-                    'Gambar gagal dimuat',
-                    textAlign: TextAlign.center,
+          if (hasImage) ...[
+            const SizedBox(height: 16),
+            Center(
+              child: SizedBox(
+                width: 180,
+                height: 180,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.network(
+                    rawImage,
+                    width: 180,
+                    height: 180,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress) {
+                      if (progress == null) return child;
+                      return const Center(child: CircularProgressIndicator());
+                    },
+                    errorBuilder: (_, __, ___) => const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(8),
+                        child: Text(
+                          'Gambar gagal dimuat',
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    ),
                   ),
-                  ),
+                ),
               ),
             ),
           ],
-          
+
           const Divider(height: 32),
           const Text(
             'Data tambahan (data payload):',
