@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:mobile_9/fcm_token_card.dart';
 
 class UserInfoScreen extends StatelessWidget {
-  const UserInfoScreen({super.key});
+  final String? photoUrl;
+  const UserInfoScreen({super.key, this.photoUrl});
 
   Future<void> _logout() async {
     await FirebaseAuth.instance.signOut();
@@ -36,9 +37,13 @@ class UserInfoScreen extends StatelessWidget {
                     radius: 48,
                     backgroundColor: Colors.blue.shade100,
                     backgroundImage:
-                        (user?.photoURL != null && user!.photoURL!.isNotEmpty)
-                        ? NetworkImage(user.photoURL!)
+                        (photoUrl != null && photoUrl!.trim().isNotEmpty)
+                        ? NetworkImage(photoUrl!.trim())
+                        :
+                        (user?.photoURL != null && user!.photoURL!.trim().isNotEmpty)
+                        ? NetworkImage(user.photoURL!.trim())
                         : null,
+                    onBackgroundImageError: (_, __) {},
                     child: (user?.photoURL == null || user!.photoURL!.isEmpty)
                         ? const Icon(Icons.person, size: 48, color: Colors.blue)
                         : null,
